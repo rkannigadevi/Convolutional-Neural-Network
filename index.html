@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn CNN Easily - Beginner's Guide</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation & Progress Tracker -->
+    <header class="glass-nav">
+        <div class="nav-content">
+            <h2 class="logo">CNN<span>Guide</span></h2>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                    <span class="icon">🌙</span>
+                </button>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="myBar"></div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Learn CNN <span class="gradient-text">Easily</span></h1>
+            <p class="hero-subtitle">Understand image intelligence step by step.</p>
+            <a href="#intro" class="btn primary-btn pulse-anim">Start Learning</a>
+        </div>
+        <div class="hero-graphics">
+            <!-- Animated decorative grid -->
+            <div class="animated-grid-bg"></div>
+        </div>
+    </section>
+
+    <!-- 2. Introduction to Neural Networks -->
+    <section class="content-section" id="intro">
+        <h2 class="section-title">Introduction to Neural Networks</h2>
+        <div class="card-grid three-col">
+            <div class="glass-card">
+                <div class="card-icon">📊</div>
+                <h3>ANN</h3>
+                <p><strong>Artificial Neural Network:</strong> Works best on tabular data (rows and columns like Excel).</p>
+            </div>
+            <div class="glass-card">
+                <div class="card-icon">📈</div>
+                <h3>RNN</h3>
+                <p><strong>Recurrent Neural Network:</strong> Designed for sequence data (text, time series, audio).</p>
+            </div>
+            <div class="glass-card highlight-card">
+                <div class="card-icon">🖼️</div>
+                <h3>CNN</h3>
+                <p><strong>Convolutional Neural Network:</strong> Designed specifically for images and grid data.</p>
+            </div>
+        </div>
+
+        <div class="alert-box warning-box mt-4">
+            <h3>Why not use ANN for images?</h3>
+            <ul>
+                <li><strong>Too many pixels:</strong> An HD image relies on millions of parameters.</li>
+                <li><strong>Loses spatial relationships:</strong> Flattening the image destroys exactly how pixels sit next to each other.</li>
+            </ul>
+            <p><strong>We need CNN to solve this.</strong></p>
+        </div>
+    </section>
+
+    <!-- 3. What is CNN? -->
+    <section class="content-section light-bg">
+        <h2 class="section-title">What is a CNN?</h2>
+        <p class="large-text text-center">
+            A CNN is a neural network that automatically learns important visual patterns such as <strong>edges, shapes, textures, and objects</strong> from images.
+        </p>
+        <div class="feature-highlight text-center mt-3">
+            <p>It uses <strong>Filters (Kernels)</strong> to slide across and scan images like a magnifying glass.</p>
+        </div>
+    </section>
+
+    <!-- 4. Real-Life Analogy -->
+    <section class="content-section">
+        <h2 class="section-title">Real-Life Analogies</h2>
+        <div class="card-grid three-col">
+            <div class="glass-card hover-lift">
+                <div class="card-icon">👁️</div>
+                <h3>Human Vision Analogy</h3>
+                <p>We first notice simple lines/edges, then shapes, and finally combine them to recognize full objects. CNN does the same!</p>
+            </div>
+            <div class="glass-card hover-lift">
+                <div class="card-icon">🕵️</div>
+                <h3>Detective Analogy</h3>
+                <p>A detective searches for clues piece by piece using a magnifying glass instead of looking at the whole scene blindly.</p>
+            </div>
+            <div class="glass-card hover-lift">
+                <div class="card-icon">🧩</div>
+                <h3>Puzzle Analogy</h3>
+                <p>Looking at small, localized pieces and combining them to understand the full image puzzle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Important Terminologies -->
+    <section class="content-section light-bg">
+        <h2 class="section-title">Important Terminologies</h2>
+        <p class="text-center mb-4">Hover over the terms to understand what they mean!</p>
+        <div class="term-grid">
+            <div class="term-item" data-tooltip="The smallest dot of color in an image.">Pixel</div>
+            <div class="term-item" data-tooltip="A 2D array of numbers representing pixel colors.">Image Matrix</div>
+            <div class="term-item" data-tooltip="A small matrix used to scan the image for features (edges, curves).">Filter / Kernel</div>
+            <div class="term-item" data-tooltip="The mathematical operation of multiplying the filter with the image section and summing that up.">Convolution</div>
+            <div class="term-item" data-tooltip="How many pixel steps the filter moves across the image.">Stride</div>
+            <div class="term-item" data-tooltip="Adding extra zero-pixels around the image to prevent size reduction.">Padding</div>
+            <div class="term-item" data-tooltip="The output matrix generated after convolving the filter on the image.">Feature Map</div>
+            <div class="term-item" data-tooltip="A mathematical gate that decides if a neuron should fire or not.">Activation Function</div>
+            <div class="term-item" data-tooltip="Rectified Linear Unit. Converts all negative values to zero.">ReLU</div>
+            <div class="term-item" data-tooltip="Downsampling the feature map to reduce size and computation cost.">Pooling</div>
+            <div class="term-item" data-tooltip="Selecting the largest value from a pooling window (keeps the strongest feature).">Max Pooling</div>
+            <div class="term-item" data-tooltip="Converting a 2D matrix into a flat 1D array to feed into a standard neural network.">Flattening</div>
+            <div class="term-item" data-tooltip="A fully connected layer standard in ANN used for final prediction.">Dense Layer</div>
+            <div class="term-item" data-tooltip="One complete pass of the entire dataset through the network.">Epoch</div>
+            <div class="term-item" data-tooltip="The number of training samples processed before updating the model.">Batch Size</div>
+            <div class="term-item" data-tooltip="A mathematical measure of how wrong the network's predictions are.">Loss Function</div>
+            <div class="term-item" data-tooltip="The process of adjusting weights backwards to reduce the loss.">Backpropagation</div>
+        </div>
+    </section>
+
+    <!-- 6. Why CNN Over ANN? -->
+    <section class="content-section">
+        <h2 class="section-title">Why CNN Over ANN for Images?</h2>
+        <div class="comparison-visual">
+            <div class="comparison-side">
+                <h3>ANN Approach</h3>
+                <div class="ann-visual">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Artificial_neural_network.svg" alt="ANN Flatten" style="width:100%; max-width:200px; opacity:0.8;">
+                    <p>Treats image as flat numbers. Destroys 2D structure.</p>
+                </div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="comparison-side cnn-side">
+                <h3>CNN Approach</h3>
+                <div class="cnn-visual">
+                    <div class="fake-grid"></div>
+                    <p>Maintains local patterns and 2D spatial structure.</p>
+                </div>
+            </div>
+        </div>
+        <div class="benefits-row mt-4">
+            <div class="benefit-tag">✔ Fewer parameters</div>
+            <div class="benefit-tag">✔ Detects edges/shapes</div>
+            <div class="benefit-tag">✔ Better image accuracy</div>
+        </div>
+    </section>
+
+    <!-- 7. How CNN Works (Visualization) -->
+    <section class="content-section fluid-diagram-section light-bg">
+        <h2 class="section-title">How CNN Works</h2>
+        <div class="workflow-container">
+            <!-- Handled partially by CSS flex layout to look like a flow diagram -->
+            <div class="flow-step">
+                <div class="step-box">Input Image</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box highlight">Filter Scan</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box">Feature Map</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box highlight">ReLU</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box">Pooling</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box highlight">Flatten</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box">Dense</div>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="flow-step">
+                <div class="step-box result-box">Output</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Detailed Step-by-Step Numeric Worked Example (Core Section) -->
+    <section class="content-section core-section" id="simulator-section">
+        <h2 class="section-title text-white">Interactive Step-by-Step Walkthrough</h2>
+        <p class="text-center text-white mb-4">Let's see the math in action using a tiny 4x4 image and a 2x2 Filter.</p>
+        
+        <div class="simulator-layout">
+            <div class="sim-sidebar glass-card">
+                <h3>Current Stage</h3>
+                <div class="stage-list" id="stageList">
+                    <div class="stage-item active" data-stage="0">1. Data Setup</div>
+                    <div class="stage-item" data-stage="1">2. First Convolution</div>
+                    <div class="stage-item" data-stage="2">3. Full Conv Scan</div>
+                    <div class="stage-item" data-stage="3">4. Apply ReLU</div>
+                    <div class="stage-item" data-stage="4">5. Max Pooling</div>
+                    <div class="stage-item" data-stage="5">6. Flatten</div>
+                    <div class="stage-item" data-stage="6">7. Dense Output</div>
+                </div>
+                <div class="action-buttons mt-4">
+                    <button class="btn primary-btn btn-full" id="btnNextStep">👉 Next Step</button>
+                    <button class="btn secondary-btn btn-full mt-2" id="btnResetSim">🔄 Reset</button>
+                </div>
+            </div>
+            
+            <div class="sim-main-view glass-card">
+                <!-- Sim Content dynamically injected/toggled via JS -->
+                <div class="sim-frame active-frame" id="frame-0">
+                    <h3>Setup</h3>
+                    <div class="flex-center gap-4">
+                        <div class="matrix-box">
+                            <h4>Input Image (4x4)</h4>
+                            <div class="number-grid grid-4x4">
+                                <div>1</div><div>2</div><div>0</div><div>1</div>
+                                <div>3</div><div>1</div><div>2</div><div>2</div>
+                                <div>0</div><div>1</div><div>3</div><div>1</div>
+                                <div>2</div><div>2</div><div>1</div><div>0</div>
+                            </div>
+                        </div>
+                        <div class="matrix-box">
+                            <h4>Filter / Kernel (2x2)</h4>
+                            <p class="small-info">Stride = 1, Padding = 0</p>
+                            <div class="number-grid grid-2x2 filter-color">
+                                <div>1</div><div>0</div>
+                                <div>0</div><div>1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="frame-1">
+                    <h3>Step 1: First Convolution Window</h3>
+                    <p>Place the 2x2 filter over the top-left corner.</p>
+                    <div class="flex-center gap-4 math-showcase">
+                        <div class="number-grid grid-2x2 box-bordered">
+                            <div>1</div><div>2</div>
+                            <div>3</div><div>1</div>
+                        </div>
+                        <span class="math-op">×</span>
+                        <div class="number-grid grid-2x2 filter-color">
+                            <div>1</div><div>0</div>
+                            <div>0</div><div>1</div>
+                        </div>
+                        <span class="math-op">=</span>
+                        <div class="calc-text">
+                            <p>(1×1) + (2×0) + (3×0) + (1×1)</p>
+                            <h4>= 2</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="frame-2">
+                    <h3>Step 2: Continue Scan (Stride 1)</h3>
+                    <p>After moving right and down over the entire image, we get the Feature Map (3x3):</p>
+                    <div class="flex-center">
+                        <div class="matrix-box">
+                            <h4>Feature Map</h4>
+                            <div class="number-grid grid-3x3 feature-map-color">
+                                <div>2</div><div>4</div><div>2</div>
+                                <div>4</div><div>4</div><div>3</div>
+                                <div>2</div><div>2</div><div>3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="frame-3">
+                    <h3>Step 3: Apply ReLU</h3>
+                    <p><strong>ReLU(x) = max(0, x)</strong></p>
+                    <p>Replaces negative values with zero. Since everything is positive, nothing changes!</p>
+                    <div class="flex-center">
+                        <div class="number-grid grid-3x3 relu-color">
+                            <div>2</div><div>4</div><div>2</div>
+                            <div>4</div><div>4</div><div>3</div>
+                            <div>2</div><div>2</div><div>3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="frame-4">
+                    <h3>Step 4: Max Pooling (2x2 window)</h3>
+                    <p>Extract the maximum value from localized blocks to downsample.</p>
+                    <div class="flex-center gap-4">
+                        <div class="matrix-box">
+                            <div class="number-grid grid-3x3 relu-color show-pools">
+                                <div class="pool-a">2</div><div class="pool-a">4</div><div class="pool-b">2</div>
+                                <div class="pool-a">4</div><div class="pool-a">4</div><div class="pool-b">3</div>
+                                <div class="pool-c">2</div><div class="pool-c">2</div><div class="pool-d">3</div>
+                            </div>
+                        </div>
+                        <span class="arrow">➔</span>
+                        <div class="matrix-box">
+                            <h4>Pooled Output (2x2)</h4>
+                            <div class="number-grid grid-2x2 pooled-color">
+                                <div>4</div><div>4</div>
+                                <div>2</div><div>3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="frame-5">
+                    <h3>Step 5: Flattening</h3>
+                    <p>Turn the 2D pooled output into a 1D array to feed to the final dense layer.</p>
+                    <div class="flex-center">
+                        <div class="number-grid grid-1x4 flatten-color">
+                            <div>4</div><div>4</div><div>2</div><div>3</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sim-frame" id="frame-6">
+                    <h3>Step 6: Dense Output</h3>
+                    <p>Multiply flat array by learned Weights and sum for final prediction.</p>
+                    <div class="dense-calc mt-3">
+                        <p><strong>Values:</strong> [4, 4, 2, 3]</p>
+                        <p><strong>Weights:</strong> [0.2, 0.3, 0.1, 0.4]</p>
+                        <div class="calc-box mt-3">
+                            <p>(4 × 0.2) + (4 × 0.3) + (2 × 0.1) + (3 × 0.4)</p>
+                            <p>= 0.8 + 1.2 + 0.2 + 1.2 = <strong class="text-large text-primary">3.4</strong></p>
+                        </div>
+                        <h3 class="mt-4 prediction-pulse">Prediction = Cat 🐱</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Pooling Concept -->
+    <section class="content-section">
+        <h2 class="section-title">Understanding Pooling</h2>
+        <div class="card-grid two-col">
+            <div class="glass-card pooling-card">
+                <h3>Max Pooling</h3>
+                <p>Keeps the <strong>strongest feature</strong> (maximum value) in a window. Ideal for keeping sharp edges.</p>
+                <div class="pool-demo box-bordered p-2 mt-2">
+                    [1, 9] <br> [4, 2] ➔ <strong>9</strong>
+                </div>
+            </div>
+            <div class="glass-card pooling-card">
+                <h3>Average Pooling</h3>
+                <p>Keeps the <strong>average feature</strong> size. Good for smoothing out data.</p>
+                <div class="pool-demo box-bordered p-2 mt-2">
+                    [1, 9] <br> [4, 2] ➔ <strong>4</strong> ((1+9+4+2)/4)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Why CNN is Powerful -->
+    <section class="content-section light-bg">
+        <h2 class="section-title">Why is CNN so Powerful?</h2>
+        <div class="card-grid">
+            <div class="glass-card"><span class="card-icon mini">🤖</span> Detects patterns automatically</div>
+            <div class="glass-card"><span class="card-icon mini">📸</span> State of the art on images</div>
+            <div class="glass-card"><span class="card-icon mini">🔀</span> Parameter sharing (Memory efficient)</div>
+            <div class="glass-card"><span class="card-icon mini">🗺️</span> Translation robustness (Finds cat anywhere)</div>
+        </div>
+    </section>
+
+    <!-- 11. Metrics Used in CNN -->
+    <section class="content-section">
+        <h2 class="section-title">Metrics Used in CNN</h2>
+        <div class="card-grid three-col">
+            <div class="glass-card">
+                <h3>Classification</h3>
+                <ul class="clean-list">
+                    <li><strong>Accuracy:</strong> % of correct guesses.</li>
+                    <li><strong>Precision:</strong> Exactness of positive guesses.</li>
+                    <li><strong>Recall:</strong> Finding all positive cases.</li>
+                    <li><strong>F1 Score:</strong> Balance of P & R.</li>
+                    <li><strong>Confusion Matrix:</strong> Grid of correct vs false guesses.</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3>Regression/Detection</h3>
+                <ul class="clean-list">
+                    <li><strong>IoU (Intersection over Union):</strong> How well bounding boxes overlap.</li>
+                    <li><strong>mAP (Mean Average Precision):</strong> Accuracy standard for object detection.</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3>Training</h3>
+                <ul class="clean-list">
+                    <li><strong>Loss:</strong> How bad predictions are (lower is better).</li>
+                    <li><strong>Validation Accuracy:</strong> Accuracy on unseen data.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Where CNN is Used -->
+    <section class="content-section light-bg">
+        <h2 class="section-title">Where are CNNs Used?</h2>
+        <div class="icon-grid">
+            <div class="icon-item">👤 Face Recognition</div>
+            <div class="icon-item">🏥 Medical Imaging</div>
+            <div class="icon-item">🚗 Self-Driving Cars</div>
+            <div class="icon-item">📄 OCR (Text Reading)</div>
+            <div class="icon-item">📦 Object Detection</div>
+            <div class="icon-item">🌍 Satellite Analysis</div>
+            <div class="icon-item">📹 Security / CCTV</div>
+            <div class="icon-item">⚙️ Defect Detection</div>
+        </div>
+    </section>
+
+    <!-- 13 & 14. Best Data Types and Limitations -->
+    <section class="content-section">
+        <div class="split-content">
+            <div class="split-side">
+                <h2 class="section-title">Best Data for CNN</h2>
+                <div class="data-types">
+                    <span class="badge">✔ Images</span>
+                    <span class="badge">✔ Videos</span>
+                    <span class="badge">✔ 2D Grid Data</span>
+                    <span class="badge">✔ Spatial Patterns</span>
+                    <span class="badge">✔ Medical Scans</span>
+                </div>
+            </div>
+            <div class="split-side">
+                <h2 class="section-title">Limitations</h2>
+                <div class="data-types p-limit text-error">
+                    <span class="badge limit-badge">Needs LOTS of data</span>
+                    <span class="badge limit-badge">Computationally heavy</span>
+                    <span class="badge limit-badge">Less ideal for pure sequences</span>
+                    <span class="badge limit-badge">Sensitive to adversarial noise</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. Famous Architectures & 16. Comparison -->
+    <section class="content-section light-bg">
+        <h2 class="section-title">Famous Architectures</h2>
+        <div class="card-grid architectures mb-5">
+            <div class="glass-card arch-card">
+                <h3>LeNet (1998)</h3>
+                <p>Designed for <strong>hand-written digit recognition</strong>. Extensively used by banks to automatically read numbers on checks.</p>
+            </div>
+            <div class="glass-card arch-card">
+                <h3>AlexNet (2012)</h3>
+                <p>The breakthrough model for <strong>image classification</strong>. Popularized using GPUs to train deep neural networks.</p>
+            </div>
+            <div class="glass-card arch-card">
+                <h3>VGG (2014)</h3>
+                <p>Known for its simplicity using stacked 3x3 filters. Excellent as a base model for <strong>extracting general visual features</strong>.</p>
+            </div>
+            <div class="glass-card arch-card">
+                <h3>ResNet (2015)</h3>
+                <p>Introduced skip-connections, solving the vanishing gradient issue. Allows training of ultra-deep networks, standard in <strong>medical imaging & complex tasks</strong>.</p>
+            </div>
+            <div class="glass-card arch-card">
+                <h3>EfficientNet (2019)</h3>
+                <p>Optimizes network depth, width, and resolution efficiently. Best for <strong>mobile apps and fast real-time edge processing</strong>.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title mt-5">Model Comparison</h2>
+        <div class="table-container">
+            <table class="model-table">
+                <thead>
+                    <tr>
+                        <th>Model Name</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>ANN</strong></td><td>Tabular Data (Excel, CSV)</td></tr>
+                    <tr><td><strong>RNN</strong></td><td>Sequential Data (Text, Time-series)</td></tr>
+                    <tr><td class="text-primary font-weight-bold"><strong>CNN</strong></td><td class="text-primary font-weight-bold">Images, Video, Grids</td></tr>
+                    <tr><td><strong>GNN</strong></td><td>Graph Data (Networks, Molecules)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 17. Interactive Quiz Section -->
+    <section class="content-section" id="quiz-section">
+        <h2 class="section-title">Check Your Knowledge</h2>
+        <div class="quiz-container glass-card">
+            <div id="quizForm">
+                <!-- Q1 -->
+                <div class="quiz-question active" id="q1">
+                    <p>1. What does a kernel (filter) do in a CNN?</p>
+                    <label><input type="radio" name="q1" value="A"> A. It flattens the image into a 1D array.</label><br>
+                    <label><input type="radio" name="q1" value="B"> B. It slides over the image to detect features like edges.</label><br>
+                    <label><input type="radio" name="q1" value="C"> C. It turns all pixels black.</label>
+                </div>
+                <!-- Q2 -->
+                <div class="quiz-question" id="q2">
+                    <p>2. What is the primary purpose of Max Pooling?</p>
+                    <label><input type="radio" name="q2" value="A"> A. Downsample the feature map by keeping the strongest feature.</label><br>
+                    <label><input type="radio" name="q2" value="B"> B. Increase the resolution of the image.</label><br>
+                    <label><input type="radio" name="q2" value="C"> C. Replace negative numbers with zero.</label>
+                </div>
+                <!-- Q3 -->
+                <div class="quiz-question" id="q3">
+                    <p>3. Why do we apply the ReLU function?</p>
+                    <label><input type="radio" name="q3" value="A"> A. To flatten data.</label><br>
+                    <label><input type="radio" name="q3" value="B"> B. To change negative values to zero and introduce non-linearity.</label><br>
+                    <label><input type="radio" name="q3" value="C"> C. To convert image to black and white.</label>
+                </div>
+                <!-- Q4 -->
+                <div class="quiz-question" id="q4">
+                    <p>4. Which data type is best suited for CNNs?</p>
+                    <label><input type="radio" name="q4" value="A"> A. Images and Grids</label><br>
+                    <label><input type="radio" name="q4" value="B"> B. Time Series</label><br>
+                    <label><input type="radio" name="q4" value="C"> C. Unstructured Text</label>
+                </div>
+                <!-- Q5 -->
+                <div class="quiz-question" id="q5">
+                    <p>5. What happens during the Flattening step?</p>
+                    <label><input type="radio" name="q5" value="A"> A. The image colors get dull.</label><br>
+                    <label><input type="radio" name="q5" value="B"> B. The 2D matrix is turned into a 1D list of numbers.</label><br>
+                    <label><input type="radio" name="q5" value="C"> C. Images are resized to be completely square.</label>
+                </div>
+
+                <div class="quiz-controls mt-4">
+                    <button class="btn secondary-btn" id="btnPrevQ" style="display:none;">Previous</button>
+                    <button class="btn primary-btn" id="btnNextQ">Next Question</button>
+                    <button class="btn primary-btn" id="btnSubmitQuiz" style="display:none;">Submit Quiz</button>
+                </div>
+            </div>
+
+            <div id="quizResult" class="hide result-box mt-4">
+                <h3 id="scoreText"></h3>
+                <p id="scoreMessage"></p>
+                <button class="btn secondary-btn mt-2" onclick="location.reload()">Restart Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 18. Final Summary Section -->
+    <section class="content-section final-summary gradient-bg">
+        <h2 class="quote text-center w-100">
+            "CNN is best when nearby pixels together create meaning."
+        </h2>
+    </section>
+
+    <!-- 19. Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>Created for Deep Learning Beginners</strong></p>
+            <p>Responsive Design | Learn AI Visually</p>
+            <p class="small-text mt-2">&copy; 2026 AI Education Project</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
